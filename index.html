@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OEAirs - 低空航空器综合服务平台</title>
+    <meta name="description" content="OEAirs 鸥易智航 - 覆盖无人机全生命周期的生态系统，提供航空器销售、托管、维修、培训、任务对接、飞行申报等一站式服务">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Enhanced Airplane Animation -->
+    <script src="airplane-animation.js"></script>
+    <script src="realistic-airplane.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full glass-nav z-50 transition-all duration-500">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="logo-container">
+                            <div class="logo-bg"></div>
+                            <i data-lucide="plane" class="w-6 h-6 text-white relative z-10"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">OEAirs</span>
+                            <span class="text-xs text-gray-500 block -mt-1">鸥易智航</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="nav-link relative group">
+                        <span>核心功能</span>
+                        <span class="nav-underline"></span>
+                    </a>
+                    <a href="#architecture" class="nav-link relative group">
+                        <span>系统架构</span>
+                        <span class="nav-underline"></span>
+                    </a>
+                    <a href="#ai-system" class="nav-link relative group">
+                        <span>AI智能</span>
+                        <span class="nav-underline"></span>
+                    </a>
+                    <a href="#advantages" class="nav-link relative group">
+                        <span>平台优势</span>
+                        <span class="nav-underline"></span>
+                    </a>
+                    <a href="#partners" class="nav-link relative group">
+                        <span>合作伙伴</span>
+                        <span class="nav-underline"></span>
+                    </a>
+                    <button class="btn-glow">
+                        <span class="relative z-10">开始使用</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#features" class="block py-2 text-gray-700 hover:text-blue-600">核心功能</a>
+                <a href="#architecture" class="block py-2 text-gray-700 hover:text-blue-600">系统架构</a>
+                <a href="#ai-system" class="block py-2 text-gray-700 hover:text-blue-600">AI智能</a>
+                <a href="#advantages" class="block py-2 text-gray-700 hover:text-blue-600">平台优势</a>
+                <a href="#partners" class="block py-2 text-gray-700 hover:text-blue-600">合作伙伴</a>
+                <button class="w-full btn-primary">开始使用</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900"></div>
+            <div class="stars"></div>
+            <div class="moving-clouds"></div>
+            <canvas id="particle-canvas" class="absolute inset-0"></canvas>
+        </div>
+        
+        <div class="container mx-auto px-6 pt-32 pb-20 relative z-10">
+            <div class="max-w-6xl mx-auto text-center">
+                <div data-aos="fade-down" data-aos-duration="1000">
+                    <div class="inline-flex items-center gap-2 px-6 py-3 glass-card rounded-full mb-8">
+                        <span class="pulse-dot"></span>
+                        <span class="text-sm text-blue-300 font-medium">低空经济时代的智能化解决方案</span>
+                    </div>
+                </div>
+                
+                <h1 class="hero-title text-white" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <span class="text-5xl md:text-7xl font-extralight">低空航空器</span><br>
+                    <span class="text-6xl md:text-8xl font-bold gradient-text-animated">综合服务平台</span>
+                </h1>
+                
+                <p class="hero-subtitle text-blue-100 max-w-4xl mx-auto mt-6 text-lg md:text-xl" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                    覆盖无人机全生命周期的生态系统，集航空器销售、托管、维修、培训、任务对接与飞行管理于一体，
+                    为低空经济发展提供一站式智能化服务
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center mt-10" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <button class="btn-hero-primary group">
+                        <i data-lucide="rocket" class="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform"></i>
+                        <span>立即体验</span>
+                    </button>
+                    <button class="btn-hero-secondary group">
+                        <i data-lucide="play-circle" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform"></i>
+                        <span>观看演示</span>
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+                    <div class="stat-card-modern group">
+                        <div class="stat-icon-bg"></div>
+                        <div class="stat-number-modern">6</div>
+                        <div class="stat-label-modern">核心模块</div>
+                    </div>
+                    <div class="stat-card-modern group">
+                        <div class="stat-icon-bg"></div>
+                        <div class="stat-number-modern">24/7</div>
+                        <div class="stat-label-modern">智能服务</div>
+                    </div>
+                    <div class="stat-card-modern group">
+                        <div class="stat-icon-bg"></div>
+                        <div class="stat-number-modern">100%</div>
+                        <div class="stat-label-modern">合规保障</div>
+                    </div>
+                    <div class="stat-card-modern group">
+                        <div class="stat-icon-bg"></div>
+                        <div class="stat-number-modern">AI</div>
+                        <div class="stat-label-modern">智能决策</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <div class="scroll-indicator">
+                    <div class="scroll-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title" data-aos="fade-up">
+                    核心功能模块
+                </h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                    六大核心模块，构建完整的低空航空器服务生态
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+                <!-- Feature 1: 航空器销售 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon bg-blue-100 text-blue-600">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <h3 class="feature-title">航空器销售</h3>
+                    <p class="feature-description">
+                        提供无人机、小型飞机、直升机等各类航空器的新品销售、二手交易和配件商城，支持AR预览、智能推荐和分期付款
+                    </p>
+                    <ul class="feature-list">
+                        <li>精细化分类筛选</li>
+                        <li>AR三维预览</li>
+                        <li>智能配件匹配</li>
+                        <li>托管增值服务</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 2: 航空器托管 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon bg-green-100 text-green-600">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3 class="feature-title">航空器托管</h3>
+                    <p class="feature-description">
+                        专业的航空器托管服务，包括设备寄放、维护保养、运营管理和收益分配，让闲置设备产生价值
+                    </p>
+                    <ul class="feature-list">
+                        <li>安全存储设施</li>
+                        <li>定期维护保养</li>
+                        <li>智能任务匹配</li>
+                        <li>透明收益分配</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 3: 维修服务中心 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon bg-orange-100 text-orange-600">
+                        <i data-lucide="wrench"></i>
+                    </div>
+                    <h3 class="feature-title">维修服务中心</h3>
+                    <p class="feature-description">
+                        提供故障诊断、上门维修、维修进度跟踪等全方位维修服务，支持智能故障诊断和维修费用分期
+                    </p>
+                    <ul class="feature-list">
+                        <li>智能故障诊断</li>
+                        <li>维修进度可视化</li>
+                        <li>上门取送服务</li>
+                        <li>电子质保凭证</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 4: 飞行驾照培训 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon bg-purple-100 text-purple-600">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h3 class="feature-title">飞行驾照培训</h3>
+                    <p class="feature-description">
+                        提供CAAC、UTC等多种执照培训，涵盖无人机、小型飞机、直升机等，与郑州民航中心合作培养专业飞行员
+                    </p>
+                    <ul class="feature-list">
+                        <li>多类执照培训</li>
+                        <li>分级课程体系</li>
+                        <li>实操模拟训练</li>
+                        <li>考试一站服务</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 5: 任务对接 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon bg-indigo-100 text-indigo-600">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <h3 class="feature-title">任务对接</h3>
+                    <p class="feature-description">
+                        连接任务需求方和飞手，提供测绘、植保、巡检、航拍等各类任务的发布、接单、执行和结算服务
+                    </p>
+                    <ul class="feature-list">
+                        <li>智能任务匹配</li>
+                        <li>实时进度跟踪</li>
+                        <li>资金安全托管</li>
+                        <li>信用评价体系</li>
+                    </ul>
+                </div>
+                
+                <!-- Feature 6: 飞行计划申报 -->
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-icon bg-red-100 text-red-600">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <h3 class="feature-title">飞行计划申报</h3>
+                    <p class="feature-description">
+                        对接民航局UOM平台，提供空域查询、飞行计划提交、审批跟踪等服务，简化飞行申报流程
+                    </p>
+                    <ul class="feature-list">
+                        <li>实时空域查询</li>
+                        <li>智能路径规划</li>
+                        <li>快速审批通道</li>
+                        <li>电子飞行许可</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title" data-aos="fade-up">
+                    系统架构设计
+                </h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                    云原生架构，微服务设计，确保高性能、高可用、可扩展
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <div class="space-y-6">
+                        <div class="architecture-item">
+                            <div class="architecture-icon bg-blue-100 text-blue-600">
+                                <i data-lucide="layers"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">五层架构设计</h4>
+                                <p class="text-gray-600">接入层、网关层、服务层、数据层、基础设施层，层次分明，职责清晰</p>
+                            </div>
+                        </div>
+                        
+                        <div class="architecture-item">
+                            <div class="architecture-icon bg-green-100 text-green-600">
+                                <i data-lucide="cpu"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">微服务架构</h4>
+                                <p class="text-gray-600">Spring Cloud微服务框架，支持服务发现、负载均衡、熔断降级</p>
+                            </div>
+                        </div>
+                        
+                        <div class="architecture-item">
+                            <div class="architecture-icon bg-purple-100 text-purple-600">
+                                <i data-lucide="database"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">数据存储优化</h4>
+                                <p class="text-gray-600">PostgreSQL + PostGIS空间数据库，Redis缓存，分库分表策略</p>
+                            </div>
+                        </div>
+                        
+                        <div class="architecture-item">
+                            <div class="architecture-icon bg-orange-100 text-orange-600">
+                                <i data-lucide="shield"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2">安全防护体系</h4>
+                                <p class="text-gray-600">OAuth2.0认证、AES数据加密、API网关防护、多因素认证</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="architecture-diagram">
+                        <div class="diagram-layer">
+                            <div class="layer-title">接入层</div>
+                            <div class="layer-content">Web / APP / 小程序 / API</div>
+                        </div>
+                        <div class="diagram-layer">
+                            <div class="layer-title">网关层</div>
+                            <div class="layer-content">API Gateway / 认证 / 限流 / 路由</div>
+                        </div>
+                        <div class="diagram-layer">
+                            <div class="layer-title">服务层</div>
+                            <div class="layer-content">用户服务 / 交易服务 / 任务服务 / 飞行服务</div>
+                        </div>
+                        <div class="diagram-layer">
+                            <div class="layer-title">数据层</div>
+                            <div class="layer-content">PostgreSQL / Redis / OSS / ElasticSearch</div>
+                        </div>
+                        <div class="diagram-layer">
+                            <div class="layer-title">基础设施</div>
+                            <div class="layer-content">Kubernetes / Docker / 监控 / 日志</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AI System Section -->
+    <section id="ai-system" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title" data-aos="fade-up">
+                    AI 智能决策系统
+                </h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                    深度集成人工智能技术，提供智能化服务和决策支持
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="ai-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="ai-icon">
+                        <i data-lucide="brain"></i>
+                    </div>
+                    <h4 class="ai-title">智能预测</h4>
+                    <ul class="ai-features">
+                        <li>任务需求预测</li>
+                        <li>设备故障预测</li>
+                        <li>收益优化模型</li>
+                        <li>风险评估预警</li>
+                    </ul>
+                </div>
+                
+                <div class="ai-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="ai-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+                    <h4 class="ai-title">智能匹配</h4>
+                    <ul class="ai-features">
+                        <li>任务智能分配</li>
+                        <li>设备推荐引擎</li>
+                        <li>飞手技能匹配</li>
+                        <li>配件兼容检测</li>
+                    </ul>
+                </div>
+                
+                <div class="ai-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="ai-icon">
+                        <i data-lucide="message-square"></i>
+                    </div>
+                    <h4 class="ai-title">智能交互</h4>
+                    <ul class="ai-features">
+                        <li>24/7智能客服</li>
+                        <li>故障诊断助手</li>
+                        <li>语音任务发布</li>
+                        <li>多语言支持</li>
+                    </ul>
+                </div>
+                
+                <div class="ai-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="ai-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h4 class="ai-title">智能识别</h4>
+                    <ul class="ai-features">
+                        <li>作业质量检测</li>
+                        <li>设备损伤识别</li>
+                        <li>飞行姿态分析</li>
+                        <li>异常行为检测</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center" data-aos="fade-up" data-aos-delay="500">
+                <div class="inline-flex items-center gap-4 p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="text-left">
+                        <div class="text-sm text-gray-500 mb-1">基于开源大语言模型</div>
+                        <div class="text-2xl font-bold text-gray-900">智能文档理解系统</div>
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Advantages Section -->
+    <section id="advantages" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title" data-aos="fade-up">
+                    平台核心优势
+                </h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                    专业、安全、智能的低空经济综合服务平台
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="advantage-number">01</div>
+                    <h3 class="advantage-title">全生命周期覆盖</h3>
+                    <p class="advantage-description">
+                        从设备采购、培训认证、任务执行到维修保养，提供一站式全流程服务
+                    </p>
+                </div>
+                
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="advantage-number">02</div>
+                    <h3 class="advantage-title">合规性保障</h3>
+                    <p class="advantage-description">
+                        对接民航局UOM平台，符合MH/T 4053-2022规范，确保飞行活动合法合规
+                    </p>
+                </div>
+                
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="advantage-number">03</div>
+                    <h3 class="advantage-title">智能化运营</h3>
+                    <p class="advantage-description">
+                        AI驱动的智能匹配、预测分析、自动化处理，提升运营效率和用户体验
+                    </p>
+                </div>
+                
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="advantage-number">04</div>
+                    <h3 class="advantage-title">安全可靠</h3>
+                    <p class="advantage-description">
+                        多重安全防护机制，数据加密存储，资金托管服务，保障用户权益
+                    </p>
+                </div>
+                
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="advantage-number">05</div>
+                    <h3 class="advantage-title">生态协同</h3>
+                    <p class="advantage-description">
+                        连接制造商、运营商、飞手、用户，构建完整的低空经济产业生态
+                    </p>
+                </div>
+                
+                <div class="advantage-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="advantage-number">06</div>
+                    <h3 class="advantage-title">创新模式</h3>
+                    <p class="advantage-description">
+                        设备托管收益分成、培训就业一体化、任务智能对接等创新商业模式
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Partners Section -->
+    <section id="partners" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="section-title" data-aos="fade-up">
+                    合作伙伴与技术支持
+                </h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                    强强联合，共建低空经济生态圈
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Partners -->
+                <div data-aos="fade-right">
+                    <h3 class="text-xl font-semibold mb-6">战略合作伙伴</h3>
+                    <div class="space-y-4">
+                        <div class="partner-item">
+                            <div class="partner-icon">
+                                <i data-lucide="plane"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">中国民航局</div>
+                                <div class="text-sm text-gray-600">UOM平台官方对接</div>
+                            </div>
+                        </div>
+                        <div class="partner-item">
+                            <div class="partner-icon">
+                                <i data-lucide="building"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">郑州民航培训中心</div>
+                                <div class="text-sm text-gray-600">飞行员培训合作</div>
+                            </div>
+                        </div>
+                        <div class="partner-item">
+                            <div class="partner-icon">
+                                <i data-lucide="cloud"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">阿里云</div>
+                                <div class="text-sm text-gray-600">云服务基础设施</div>
+                            </div>
+                        </div>
+                        <div class="partner-item">
+                            <div class="partner-icon">
+                                <i data-lucide="map"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">高德地图</div>
+                                <div class="text-sm text-gray-600">地图服务支持</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tech Stack -->
+                <div data-aos="fade-left">
+                    <h3 class="text-xl font-semibold mb-6">技术栈</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="tech-item">
+                            <div class="tech-label">前端框架</div>
+                            <div class="tech-value">React Native</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">后端框架</div>
+                            <div class="tech-value">Spring Cloud</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">数据库</div>
+                            <div class="tech-value">PostgreSQL</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">缓存</div>
+                            <div class="tech-value">Redis</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">容器化</div>
+                            <div class="tech-value">Docker/K8s</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">AI框架</div>
+                            <div class="tech-value">LLaMA/TensorFlow</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">监控</div>
+                            <div class="tech-value">Prometheus</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-label">消息队列</div>
+                            <div class="tech-value">RabbitMQ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="container mx-auto px-4 text-center">
+            <div data-aos="zoom-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    开启低空经济新时代
+                </h2>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                    加入 OEAirs 平台，体验专业、智能、安全的低空航空器综合服务
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn-white text-lg px-8 py-3">
+                        <i data-lucide="user-plus" class="w-5 h-5 mr-2"></i>
+                        免费注册
+                    </button>
+                    <button class="btn-white-outline text-lg px-8 py-3">
+                        <i data-lucide="phone" class="w-5 h-5 mr-2"></i>
+                        联系我们
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-sky-400 rounded-lg flex items-center justify-center">
+                            <i data-lucide="plane" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">OEAirs</span>
+                    </div>
+                    <p class="text-sm">
+                        低空航空器综合服务平台<br>
+                        连接低空制造、运营与服务
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">产品服务</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">航空器销售</a></li>
+                        <li><a href="#" class="hover:text-white transition">设备托管</a></li>
+                        <li><a href="#" class="hover:text-white transition">维修服务</a></li>
+                        <li><a href="#" class="hover:text-white transition">飞行培训</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">解决方案</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">任务对接</a></li>
+                        <li><a href="#" class="hover:text-white transition">飞行申报</a></li>
+                        <li><a href="#" class="hover:text-white transition">AI智能服务</a></li>
+                        <li><a href="#" class="hover:text-white transition">数据分析</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">关于我们</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">公司介绍</a></li>
+                        <li><a href="#" class="hover:text-white transition">合作伙伴</a></li>
+                        <li><a href="#" class="hover:text-white transition">新闻动态</a></li>
+                        <li><a href="#" class="hover:text-white transition">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 OEAirs 鸥易智航. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
